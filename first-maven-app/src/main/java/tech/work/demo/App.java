@@ -6,7 +6,7 @@ package tech.work.demo;
  */
 public class App 
 {
-    public static void main( String[] args )
+    static void main()
     {
         System.out.println( "Hello World!" );
     }
