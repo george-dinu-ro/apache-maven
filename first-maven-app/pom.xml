@@ -63,6 +63,10 @@
             </plugin>
         </plugins>
 
+        <filters>
+            <filter>src/main/resources/env/config.${env}.properties</filter>
+        </filters>
+
         <resources>
             <resource>
                 <directory>src/main/resources</directory>
@@ -70,7 +74,6 @@
             </resource>
         </resources>
     </build>
-
     <profiles>
         <profile>
             <id>dev</id>
@@ -82,10 +85,22 @@
                 </property>
             </activation>
             <properties>
+                <env>dev</env>
                 <db.driverClassName>com.mysql.jdbc.Driver</db.driverClassName>
-                <db.url>jdbc:mysql://localhost:3306/dev-db</db.url>
-                <db.username>dev-db-user</db.username>
-                <db.password>dev-db-pass</db.password>
+            </properties>
+
+        </profile>
+        <profile>
+            <id>test</id>
+            <activation>
+                <property>
+                    <name>env</name>
+                    <value>test</value>
+                </property>
+            </activation>
+            <properties>
+                <env>test</env>
+                <db.driverClassName>com.mysql.jdbc.Driver</db.driverClassName>
             </properties>
         </profile>
         <profile>
@@ -97,10 +112,8 @@
                 </property>
             </activation>
             <properties>
+                <env>prod</env>
                 <db.driverClassName>com.mysql.jdbc.Driver</db.driverClassName>
-                <db.url>jdbc:mysql://localhost:3306/prod-db</db.url>
-                <db.username>prod-db-user</db.username>
-                <db.password>prod-db-pass</db.password>
             </properties>
         </profile>
     </profiles>
